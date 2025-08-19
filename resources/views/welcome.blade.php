@@ -16,9 +16,16 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="w-screen h-screen flex items-center justify-center">
-        <div class="w-full mx-auto max-w-md">
-            <livewire:response />
+    <body class="w-screen h-screen flex items-center bg-stone-100 justify-center">
+        <div class="w-full max-w-7xl gap-5 mx-auto flex items-stretch">
+            <div class="h-full flex-1 p-10 space-y-5 rounded-xl bg-white shadow-sm">
+                <h2 class="text-xl font-semibold">Simple Prompt and Response</h2>
+                <livewire:response />
+            </div>
+            <div class="h-full flex-1 p-10 space-y-5 rounded-xl bg-white shadow-sm">
+                <h2 class="text-xl font-semibold">Send Messages Back and Forth</h2>
+                <livewire:messages />
+            </div>
         </div>
     </body>
 </html>

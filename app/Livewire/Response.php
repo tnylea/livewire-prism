@@ -16,10 +16,10 @@ class Response extends Component
     public function submitPrompt()
     {
         $this->question = $this->pull('promptInput');
-        $this->js('$wire.ask()');
+        $this->js('$wire.streamResponse()');
     }
  
-    public function ask()
+    public function streamResponse()
     {
         $stream = Prism::text()
             ->using('openai', 'gpt-4')
