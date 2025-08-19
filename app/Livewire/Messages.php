@@ -46,33 +46,15 @@ class Messages extends Component
 
     public function streamResponse($userInput)
     {
-        $messageChain = [];
-        foreach ($this->messages as $msg) {
-            if ($msg['type'] === 'user') {
-                $messageChain[] = new UserMessage($msg['content']);
-            } elseif ($msg['type'] === 'assistant' && !empty($msg['content'])) {
-                $messageChain[] = new AssistantMessage($msg['content']);
-            }
-        }
-
-        $messageChain[] = new UserMessage($userInput);
-        
-        $stream = Prism::text()
-            ->using('openai', 'gpt-4')
-            ->withMessages($messageChain)
-            ->asStream();
-
-        $full_message = '';
-        $lastIndex = count($this->messages) - 1;
-        
-        foreach ($stream as $response) {
-            $full_message .= $response->text;
-            $this->messages[$lastIndex]['content'] = $full_message;
-            $this->stream('messages.' . $lastIndex . '.content', $full_message, true);
-        }
-
+        ai($userInput, $this->messages, function($stream) {
+            $lastIndex = count($this->messages) - 1;
+            $this->messages[$lastIndex]['content'] = $stream;
+            $this->stream('messages.' . $lastIndex . '.content', $stream, true);
+        });
         $this->isStreaming = false;
     }
+   
+    
 
     public function clearMessages()
     {

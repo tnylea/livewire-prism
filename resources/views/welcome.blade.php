@@ -26,6 +26,10 @@
                 <h2 class="text-xl font-semibold">Send Messages Back and Forth</h2>
                 <livewire:messages />
             </div>
+            <div class="h-full flex-1 p-10 space-y-5 rounded-xl bg-white shadow-sm">
+                <h2 class="text-xl font-semibold">Streamer</h2>
+                <livewire:streamer />
+            </div>
         </div>
     </body>
 </html>

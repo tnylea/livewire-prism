@@ -21,18 +21,9 @@ class Response extends Component
  
     public function streamResponse()
     {
-        $stream = Prism::text()
-            ->using('openai', 'gpt-4')
-            ->withPrompt($this->question) // Use the actual question instead of hardcoded text
-            ->asStream();
-
-        $full_message = '';
-        foreach ($stream as $response) {
-            $full_message .= $response->text;
-            $this->stream('answer', $full_message, true);
-        }
-
-        $this->answer = $full_message;
+        $this->answer = ai($this->question, function($response){
+            $this->stream('answer', $response, true);
+        });
     }
 
     public function render()
