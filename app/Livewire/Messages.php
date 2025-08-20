@@ -46,7 +46,7 @@ class Messages extends Component
 
     public function streamResponse($userInput)
     {
-        ai($userInput, $this->messages, function($stream) {
+        ai($this->messages, function($stream) {
             $lastIndex = count($this->messages) - 1;
             $this->messages[$lastIndex]['content'] = $stream;
             $this->stream('messages.' . $lastIndex . '.content', $stream, true);
